@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sage: #A7BCA6;
+  --color-rose-gold: #B76E79;
+  --color-warm-white: #FBFAF8;
+
+  --font-sans: "Inter", sans-serif;
+
+  --animate-ekg: ekg 2s linear infinite;
+
+  @keyframes ekg {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-warm-white text-gray-800 font-sans mx-0 overflow-x-hidden;
+  }
+}
+
+.ekg-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: var(--animate-ekg);
+}
+
